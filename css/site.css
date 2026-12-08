@@ -129,7 +129,7 @@ section { padding: 76px 0; }
 .hero { padding-top: 40px; }
 .hero h1 { margin-bottom: 20px; }
 .hero-photo { margin-top: 34px; }
-.hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 62%; }
+.hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 62% 55%; }
 .specs { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--line); }
 .spec { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
 .spec:first-child { border-top: 0; }
@@ -347,7 +347,7 @@ a.row { transition: background .15s ease; }
   .hero-top h1 { margin: 0 0 28px; font-size: clamp(3.4rem, 5.6vw, 5rem); }
   .hero-top > div { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .hero-top .actions { margin-top: 0; flex-wrap: nowrap; }
-  .hero-photo img { aspect-ratio: 2/1; object-position: 50% 52%; }
+  .hero-photo img { aspect-ratio: 2/1; object-position: 50% 55%; }
   .specs { grid-template-columns: repeat(3, 1fr); }
   .spec { display: block; border-top: 0; border-left: 1px solid var(--line); padding: 24px 28px; }
   .spec:first-child { border-left: 0; padding-left: 0; }
@@ -379,4 +379,17 @@ a.row { transition: background .15s ease; }
   .wa-card { padding: 48px 44px; }
   .map { aspect-ratio: auto; height: 100%; min-height: 320px; }
   .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* ---------- Grosse Bildschirme: bis an die Raender ---------- */
+@media (min-width: 1280px) {
+  .wrap { max-width: none; padding: 0 clamp(40px, 4vw, 120px); }
+  .hero-photo img, .car-wide img { aspect-ratio: auto; height: clamp(480px, 60vh, 1100px); object-position: 50% 60%; }
+}
+@media (min-width: 1800px) {
+  html { font-size: 18px; }
+  body { font-size: 19px; }
+  .main-nav { font-size: 1.05rem; }
+  .logo img { height: 36px; }
+  .hero-top h1 { font-size: clamp(5rem, 5vw, 8rem); }
 }
