@@ -746,6 +746,13 @@ section { padding: 88px 0; }
 }
 .detail-photo { position: relative; border-radius: var(--radius-m); overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-card); }
 .detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+.car-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.car-photo { aspect-ratio: 3/2; border-radius: var(--radius-l); }
+.car-photo--wide { aspect-ratio: 2/1; }
+@media (max-width: 720px) {
+  .car-photos { grid-template-columns: 1fr; gap: 16px; }
+  .car-photo--wide { aspect-ratio: 3/2; }
+}
 .detail-photo span {
   position: absolute; left: 12px; bottom: 12px;
   background: rgba(5,32,72,0.85);

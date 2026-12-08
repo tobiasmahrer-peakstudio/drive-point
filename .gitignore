@@ -1,3 +1,9 @@
 .DS_Store
 pitch/
 *.pdf
+
+# Pitch-Material: nie deployen
+00_Projekt/
+01_Brand/
+04_Design/
+CLAUDE.md
