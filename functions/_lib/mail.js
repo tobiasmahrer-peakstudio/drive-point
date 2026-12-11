@@ -1,11 +1,14 @@
 // E-Mail-Versand ueber Resend (https://resend.com).
 // Noch nicht aktiv: ohne RESEND_API_KEY wird nur ins Log geschrieben, die Buchung funktioniert trotzdem.
 // Spaeter in Cloudflare Pages als Secrets/Variablen setzen:
-//   RESEND_API_KEY, MAIL_FROM (z.B. "Drive Point <noreply@drive-point.ch>"), MAIL_TO_SIMON, SITE_URL
+//   RESEND_API_KEY, MAIL_FROM (Absender an Teilnehmende, Standard: simon@drive-point.ch), MAIL_FROM_INTERNAL (Absender der Mail an Simon), MAIL_TO_SIMON, SITE_URL
 
 import { COURSE, esc, formatDate } from "./refresher.js";
 
-export async function sendMail(env, { to, subject, html, text, replyTo }) {
+const FROM_PERSON = "Simon von Drive Point <simon@drive-point.ch>";
+const FROM_INTERNAL = "Drive Point Buchungen <buchung@drive-point.ch>";
+
+export async function sendMail(env, { to, subject, html, text, replyTo, from }) {
   if (!env.RESEND_API_KEY) {
     console.log("[mail übersprungen, kein RESEND_API_KEY]", to, subject);
     return { skipped: true };
@@ -14,7 +17,7 @@ export async function sendMail(env, { to, subject, html, text, replyTo }) {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
     body: JSON.stringify({
-      from: env.MAIL_FROM || "Drive Point <noreply@drive-point.ch>",
+      from: from || env.MAIL_FROM || FROM_PERSON,
       to: [to],
       subject,
       html,
@@ -40,6 +43,7 @@ export async function mailNewBooking(env, b, dateIso, left) {
   // 1) Simon
   await sendMail(env, {
     to,
+    from: env.MAIL_FROM_INTERNAL || FROM_INTERNAL,
     replyTo: b.email,
     subject: `Neue Refresher-Anfrage: ${b.name}, ${b.persons} Pers., ${when}`,
     html: wrap(`<p><b>Neue Anfrage für den ${esc(COURSE.title)}</b></p>
