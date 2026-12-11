@@ -74,7 +74,7 @@
     const fd = new FormData(form);
     const body = {
       dateId: state.selected, persons: fd.get("persons"), name: fd.get("name"), email: fd.get("email"),
-      phone: fd.get("phone"), consent: fd.get("consent") === "on", website: fd.get("website"),
+      phone: fd.get("phone"), consent: fd.get("consent") === "on", website: fd.get("website"), turnstile: fd.get("cf-turnstile-response"),
     };
     if (String(body.name).trim().split(/\s+/).length < 2) return setError("Bitte gib Vor- und Nachname an.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) return setError("Bitte gib eine gültige E-Mail-Adresse an.");
@@ -92,6 +92,7 @@
       }
       setError(j.message || "Das hat leider nicht geklappt. Schreib uns bitte auf WhatsApp.");
       if (j.error === "full" || j.error === "date") await load();
+      if (window.turnstile) { try { window.turnstile.reset(); } catch (e3) {} }
     } catch (e2) {
       setError("Keine Verbindung. Versuch es bitte nochmals oder schreib uns auf WhatsApp.");
     } finally { submit.disabled = false; submit.classList.remove("busy"); }

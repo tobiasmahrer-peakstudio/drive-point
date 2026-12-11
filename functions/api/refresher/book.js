@@ -2,6 +2,31 @@
 import { COURSE, json, todayCH, randomToken, clean, isEmail, isPhone } from "../../_lib/refresher.js";
 import { mailNewBooking } from "../../_lib/mail.js";
 
+const MAX_PER_HOUR = 3; // Buchungen pro Absender und Stunde
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Cloudflare Turnstile: Token serverseitig pruefen. Ohne Secret (z.B. lokal) wird uebersprungen.
+async function turnstileOk(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return true;
+  if (!token || typeof token !== "string" || token.length > 2048) return false;
+  try {
+    const form = new FormData();
+    form.append("secret", env.TURNSTILE_SECRET);
+    form.append("response", token);
+    if (ip) form.append("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const j = await r.json();
+    return j.success === true;
+  } catch (e) {
+    console.error("turnstile failed", e);
+    return false;
+  }
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return json({ error: "not_configured" }, 503);
 
@@ -10,6 +35,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   // Spam-Falle: Feld bleibt fuer Menschen leer
   if (body.website) return json({ ok: true, left: 0 });
+
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  if (!(await turnstileOk(env, body.turnstile, ip)))
+    return json({ error: "captcha", message: "Die Sicherheitsprüfung hat nicht geklappt. Lade die Seite bitte neu und versuch es nochmals." }, 400);
 
   const name = clean(body.name, 80);
   const email = clean(body.email, 120).toLowerCase();
@@ -33,6 +62,19 @@ export async function onRequestPost({ request, env, waitUntil }) {
     .bind(dateId, email).first();
   if (dup) return json({ error: "duplicate", message: "Mit dieser E-Mail-Adresse gibt es schon eine Anfrage für diesen Termin." }, 409);
 
+  // Pro Absender nur wenige Buchungen pro Stunde (IP wird nur als Hash gespeichert)
+  let ipHash = "";
+  try {
+    ipHash = ip ? await sha256(ip + ":" + (env.RATE_SALT || "dp")) : "";
+    if (ipHash) {
+      const c = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM refresher_attempts WHERE ip_hash = ? AND created_at > datetime('now','-1 hour')")
+        .bind(ipHash).first();
+      if ((c?.n ?? 0) >= MAX_PER_HOUR)
+        return json({ error: "rate", message: "Das waren gerade viele Anfragen. Versuch es in einer Stunde nochmals oder schreib uns auf WhatsApp." }, 429);
+    }
+  } catch (e) { console.error("rate check failed", e); }
+
   // Platz atomar abziehen: gelingt nur, solange genug frei ist
   const upd = await env.DB
     .prepare("UPDATE refresher_dates SET booked = booked + ?1 WHERE id = ?2 AND booked + ?1 <= capacity")
@@ -51,6 +93,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
     await env.DB.prepare("UPDATE refresher_dates SET booked = booked - ? WHERE id = ?").bind(persons, dateId).run();
     console.error("insert failed", e);
     return json({ error: "server", message: "Das hat leider nicht geklappt. Schreib uns bitte auf WhatsApp." }, 500);
+  }
+
+  if (ipHash) {
+    waitUntil?.(
+      env.DB.batch([
+        env.DB.prepare("INSERT INTO refresher_attempts (ip_hash) VALUES (?)").bind(ipHash),
+        env.DB.prepare("DELETE FROM refresher_attempts WHERE created_at < datetime('now','-1 day')"),
+      ]).catch((e) => console.error("attempt log failed", e))
+    );
   }
 
   const left = date.capacity - date.booked - persons;

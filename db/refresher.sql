@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS refresher_bookings (
 );
 CREATE INDEX IF NOT EXISTS idx_bookings_date ON refresher_bookings(date_id);
 
+-- Begrenzung pro Absender (nur Hash der IP, wird nach einem Tag geloescht)
+CREATE TABLE IF NOT EXISTS refresher_attempts (
+  ip_hash    TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_attempts_ip ON refresher_attempts(ip_hash, created_at);
+
 INSERT OR IGNORE INTO refresher_dates (id, date, capacity) VALUES
   ('r-2027-02-13', '2027-02-13', 12),
   ('r-2027-03-13', '2027-03-13', 12),
