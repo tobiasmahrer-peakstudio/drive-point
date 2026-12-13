@@ -456,3 +456,17 @@ a.row { transition: background .15s ease; }
 .spec dt, .info dt { display: flex; align-items: center; gap: 10px; }
 .spec dt .ico, .info dt .ico { width: 1.25em; height: 1.25em; }
 .info dl div { grid-template-columns: 120px 1fr; }
+
+/* Hinweisleiste oben (Nothilfe-Refresher) */
+.ann { position: relative; background: var(--orange); color: var(--bg); font-size: .9rem; font-weight: 600; }
+.ann[hidden] { display: none; }
+.nav-open .ann { display: none; }
+.ann-link { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 44px 9px 16px; min-height: 38px; text-align: center; }
+.ann-tag { background: var(--bg); color: var(--orange); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 2px 7px; font-weight: 700; flex: none; }
+.ann-more { font-weight: 500; display: none; }
+.ann-arrow { transition: transform .15s ease; flex: none; }
+.ann-link:hover .ann-arrow { transform: translateX(4px); }
+.ann-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; color: var(--bg); opacity: .7; }
+.ann-x:hover { opacity: 1; }
+.ann-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+@media (min-width: 700px) { .ann-more { display: inline; } }

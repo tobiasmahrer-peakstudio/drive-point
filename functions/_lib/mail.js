@@ -78,7 +78,7 @@ export async function mailDecision(env, b, dateIso, confirmed) {
       confirmed
         ? `<p>Hoi ${esc(b.name)}</p><p><b>Dein Platz ist bestätigt.</b> Wir sehen uns am:</p>
            <p><b>${esc(when)}</b>, ${esc(COURSE.time)}<br>${esc(COURSE.place)}<br>${esc(COURSE.price)}</p>
-           <p>Abmelden kannst du dich bis 7 Tage vor dem Kurs kostenlos, per WhatsApp: 079 322 65 32</p><p>Bis bald<br>Simon, Drive Point</p>`
+           <p>Bezahlt wird im Kurs, bar oder mit Twint.</p><p>Abmelden kannst du dich bis 7 Tage vor dem Kurs kostenlos, per WhatsApp: 079 322 65 32</p><p>Bis bald<br>Simon, Drive Point</p>`
         : `<p>Hoi ${esc(b.name)}</p><p>Leider können wir deinen Platz am ${esc(when)} nicht bestätigen. Schreib Simon kurz auf WhatsApp (079 322 65 32), dann finden wir einen anderen Termin.</p><p>Drive Point Fahrschule</p>`
     ),
     text: confirmed

@@ -97,4 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
     sliders.forEach((input) => input.addEventListener("input", update));
     update();
   }
+  const ann = document.getElementById("ann");
+  const annX = ann && ann.querySelector(".ann-x");
+  if (annX) annX.addEventListener("click", () => {
+    ann.hidden = true;
+    try { localStorage.setItem("dp-ann", "1"); } catch (e) {}
+  });
 });
