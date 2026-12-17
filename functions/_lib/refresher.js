@@ -3,7 +3,7 @@
 export const COURSE = {
   title: "Nothilfe-Refresher",
   time: "08:00 – 13:00 Uhr",
-  price: "CHF 110.– pro Person",
+  price: "CHF 100.– pro Person",
   place: "Fahrschulcenter Möhlin, Bachstrasse 15, 4313 Möhlin",
   maxPersons: 5,
 };
