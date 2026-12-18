@@ -35,7 +35,7 @@
       li.innerHTML = `<input type="radio" name="dateId" id="${id}" value="${d.id}" ${full ? "disabled" : ""}>
         <label for="${id}"><span class="slot-date"></span><span class="slot-time"></span><span class="slot-left ${d.left <= 3 ? "low" : ""}"></span></label>`;
       li.querySelector(".slot-date").textContent = d.label;
-      li.querySelector(".slot-time").textContent = "08:00 – 13:00 Uhr";
+      li.querySelector(".slot-time").textContent = "08:00 – 12:00 Uhr";
       li.querySelector(".slot-left").textContent = left;
       list.appendChild(li);
     });
