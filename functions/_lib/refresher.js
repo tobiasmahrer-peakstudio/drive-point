@@ -45,3 +45,22 @@ export const safeEqual = (a, b) => {
 export const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 120;
 export const isPhone = (v) => /^[+0-9 ()\/.-]{7,25}$/.test(v) && (v.match(/\d/g) || []).length >= 7;
+
+// Unbestaetigte Anfragen laufen nach PENDING_EXPIRY_DAYS Tagen ab und geben ihre Plaetze frei.
+// Standard: aus (0). Erst einschalten, wenn Simon die Frist festgelegt hat (Variable PENDING_EXPIRY_DAYS).
+export async function expirePending(env) {
+  const days = Number.parseInt(env.PENDING_EXPIRY_DAYS, 10);
+  if (!env.DB || !Number.isInteger(days) || days < 1) return;
+  try {
+    const { results } = await env.DB
+      .prepare("SELECT id, date_id, persons FROM refresher_bookings WHERE status = 'pending' AND created_at < datetime('now', ?) LIMIT 50")
+      .bind(`-${days} days`).all();
+    for (const b of results) {
+      const r = await env.DB
+        .prepare("UPDATE refresher_bookings SET status = 'expired', decided_at = datetime('now') WHERE id = ? AND status = 'pending'")
+        .bind(b.id).run();
+      if (r.meta.changes)
+        await env.DB.prepare("UPDATE refresher_dates SET booked = MAX(0, booked - ?) WHERE id = ?").bind(b.persons, b.date_id).run();
+    }
+  } catch (e) { console.error("expire failed", e); }
+}
