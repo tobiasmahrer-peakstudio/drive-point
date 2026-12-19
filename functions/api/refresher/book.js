@@ -1,8 +1,10 @@
 // POST /api/refresher/book  ->  Platz reservieren (atomar), Mails an Simon und die Person
 import { COURSE, json, todayCH, randomToken, clean, isEmail, isPhone } from "../../_lib/refresher.js";
+import { expirePending } from "../../_lib/refresher.js";
 import { mailNewBooking } from "../../_lib/mail.js";
 
 const MAX_PER_HOUR = 3; // Buchungen pro Absender und Stunde
+const MAX_BODY = 4096; // Zeichen pro Anfrage
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -36,8 +38,20 @@ async function turnstileOk(env, token, ip) {
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return json({ error: "not_configured" }, 503);
 
+  // Nur Anfragen von unserer eigenen Seite (Schutz gegen fremde Seiten)
+  const origin = request.headers.get("Origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);
+  if (request.headers.get("Sec-Fetch-Site") === "cross-site") return json({ error: "forbidden" }, 403);
+  if (!(request.headers.get("Content-Type") || "").includes("application/json")) return json({ error: "bad_request" }, 400);
+
+  // Anfrage maximal 4 KB gross
   let body;
-  try { body = await request.json(); } catch { return json({ error: "bad_request" }, 400); }
+  try {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return json({ error: "too_large" }, 413);
+    body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("shape");
+  } catch { return json({ error: "bad_request" }, 400); }
 
   // Spam-Falle: Feld bleibt fuer Menschen leer
   if (body.website) return json({ ok: true, left: 0 });
@@ -59,6 +73,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ error: "persons", message: `Online sind 1 bis ${COURSE.maxPersons} Personen möglich. Für Gruppen schreib uns kurz.` }, 422);
   if (!body.consent) return json({ error: "consent", message: "Bitte bestätige die Hinweise." }, 422);
 
+  await expirePending(env);
   const date = await env.DB.prepare("SELECT id, date, capacity, booked FROM refresher_dates WHERE id = ?").bind(dateId).first();
   if (!date || date.date <= todayCH()) return json({ error: "date", message: "Dieser Termin ist nicht mehr buchbar." }, 409);
 
@@ -112,5 +127,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const left = date.capacity - date.booked - persons;
   waitUntil?.(mailNewBooking(env, booking, date.date, left).catch((e) => console.error("mail failed", e)));
+  waitUntil?.(caches.default.delete(new Request(new URL("/api/refresher/slots", request.url))).catch(() => {}));
   return json({ ok: true, left });
 }

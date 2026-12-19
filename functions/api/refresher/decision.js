@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
   const b = await load(env, u.searchParams.get("id") || "", u.searchParams.get("t") || "");
   if (!b) return page("Link ungültig", "<h1>Link ungültig</h1><p>Diese Anfrage wurde nicht gefunden.</p>");
   if (b.status !== "pending")
-    return page("Schon erledigt", `<h1>Schon erledigt</h1><p>Die Anfrage von <b>${esc(b.name)}</b> ist bereits <b>${b.status === "confirmed" ? "bestätigt" : "abgelehnt"}</b>.</p>`);
+    return page("Schon erledigt", `<h1>Schon erledigt</h1><p>Die Anfrage von <b>${esc(b.name)}</b> ist bereits <b>${b.status === "confirmed" ? "bestätigt" : b.status === "expired" ? "abgelaufen" : "abgelehnt"}</b>.</p>`);
   const label = action === "confirm" ? "Platz bestätigen" : "Anfrage ablehnen";
   return page(label, `<h1>${label}</h1>
     <p><b>${esc(b.name)}</b>, ${esc(b.persons)} Person(en)<br>${esc(formatDate(b.date))}</p>
