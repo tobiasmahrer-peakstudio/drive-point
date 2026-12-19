@@ -9,9 +9,15 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Cloudflare Turnstile: Token serverseitig pruefen. Ohne Secret (z.B. lokal) wird uebersprungen.
+// Cloudflare Turnstile: Token serverseitig pruefen.
+// Fail closed: ohne TURNSTILE_SECRET wird NICHT durchgelassen. Nur lokal darf TURNSTILE_SKIP=1 die Pruefung ueberspringen
+// (diese Variable nie in Cloudflare setzen).
 async function turnstileOk(env, token, ip) {
-  if (!env.TURNSTILE_SECRET) return true;
+  if (!env.TURNSTILE_SECRET) {
+    if (env.TURNSTILE_SKIP === "1") return true;
+    console.error("TURNSTILE_SECRET fehlt, Buchung blockiert");
+    return false;
+  }
   if (!token || typeof token !== "string" || token.length > 2048) return false;
   try {
     const form = new FormData();
