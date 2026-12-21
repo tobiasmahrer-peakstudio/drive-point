@@ -71,6 +71,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Bestellfenster Passfoto: erst auf Klick laden, nur wenn eine Adresse eingetragen ist
+  document.querySelectorAll("[data-embed-src]").forEach((box) => {
+    const src = box.dataset.embedSrc;
+    if (!src) return;
+    const btn = box.querySelector("[data-embed-load]");
+    box.querySelector("[data-embed-empty]").hidden = true;
+    box.querySelector("[data-embed-ready]").hidden = false;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = box.dataset.embedTitle;
+      frame.allow = "payment";
+      box.classList.add("loaded");
+      box.replaceChildren(frame);
+    });
+  });
+
   // Regler «Formel»
   const preview = document.getElementById("formula-preview");
   const sliders = document.querySelectorAll(".slider-input");

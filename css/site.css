@@ -470,3 +470,11 @@ a.row { transition: background .15s ease; }
 .ann-x:hover { opacity: 1; }
 .ann-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 @media (min-width: 700px) { .ann-more { display: inline; } }
+
+/* Bestellfenster Passfoto (Seite passfoto.html) */
+.embed { background: var(--panel); }
+.embed-box { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 24px; }
+.embed-box p { color: var(--grey); max-width: 52ch; }
+.embed-box strong { display: block; color: var(--white); font-family: var(--display); font-stretch: 118%; font-size: 1.2rem; margin-bottom: 4px; }
+.embed-box [hidden] { display: none; }
+.embed iframe { display: block; width: 100%; height: 3900px; border: 0; background: #fff; }
