@@ -132,12 +132,12 @@
 @media (min-width: 600px) and (max-width: 899px) { [data-farben="blau"] .hero-stage { width: 600px; margin: 10px auto 0; } [data-farben="blau"] .hero-car { padding-top: 80px; } }
 
 /* Kundenstimmen als Sprechblasen */
-[data-farben="blau"] #stimmen { overflow: hidden; }
-[data-farben="blau"] #stimmen .voice { display: flex; flex-direction: column; justify-content: flex-start; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; }
-[data-farben="blau"] #stimmen .voice p { position: relative; margin: 0; padding: 26px 24px 28px; border-radius: 26px 26px 26px 6px; background: #fff; color: #0c2348; font: 700 1.32rem/1.32 var(--display); box-shadow: 0 16px 34px -18px rgba(8,31,71,.4); transform-origin: 0 100%; }
-[data-farben="blau"] #stimmen .voice p::after { content: ""; position: absolute; left: 26px; bottom: -15px; width: 30px; height: 16px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
-[data-farben="blau"] #stimmen .voice mark { background: none; color: var(--v-mark); }
-[data-farben="blau"] #stimmen .voice cite { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 0; color: #0c2348; font-weight: 600; font-style: normal; }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) { overflow: hidden; }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) .voice { display: flex; flex-direction: column; justify-content: flex-start; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) .voice p { position: relative; margin: 0; padding: 26px 24px 28px; border-radius: 26px 26px 26px 6px; background: #fff; color: #0c2348; font: 700 1.32rem/1.32 var(--display); box-shadow: 0 16px 34px -18px rgba(8,31,71,.4); transform-origin: 0 100%; }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) .voice p::after { content: ""; position: absolute; left: 26px; bottom: -15px; width: 30px; height: 16px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) .voice mark { background: none; color: var(--v-mark); }
+[data-farben="blau"] :is(#stimmen, #alle-stimmen) .voice cite { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 0; color: #0c2348; font-weight: 600; font-style: normal; }
 [data-farben="blau"] .v-kreis { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--v-kreis); color: var(--v-kreis-text, #fff); font: 800 .9rem/1 var(--display); }
 [data-farben="blau"] #stimmen .voice:nth-child(1) { --v-mark: #ff8a1f; --v-kreis: #0d3474; }
 [data-farben="blau"] #stimmen .voice:nth-child(1) p { background: #0d3474; color: #fff; transform: rotate(-1.6deg); }
@@ -158,3 +158,18 @@
   [data-farben="blau"] #stimmen .voices.in .voice:nth-child(2) { animation-delay: .18s; } [data-farben="blau"] #stimmen .voices.in .voice:nth-child(3) { animation-delay: .36s; }
 }
 @keyframes blase { from { opacity: 0; transform: translateY(24px) scale(.85); } }
+
+/* Unterseite Kundenstimmen: gleiche Sprechblasen, laengere Texte */
+[data-farben="blau"] #alle-stimmen .voices { padding-top: 0; }
+[data-farben="blau"] #alle-stimmen .voice { --v-mark: #0b57c2; --v-kreis: #0d3474; margin-bottom: 40px; }
+[data-farben="blau"] #alle-stimmen .voice p { font: 500 1.05rem/1.55 var(--body, "IBM Plex Sans", sans-serif); padding: 24px 24px 26px; transform: rotate(-.7deg); }
+[data-farben="blau"] #alle-stimmen .voice mark { font-weight: 600; }
+[data-farben="blau"] #alle-stimmen .voice:nth-child(even) p { transform: rotate(.7deg); transform-origin: 100% 100%; border-radius: 26px 26px 6px 26px; }
+[data-farben="blau"] #alle-stimmen .voice:nth-child(even) p::after { left: auto; right: 26px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[data-farben="blau"] #alle-stimmen .voice:nth-child(even) cite { flex-direction: row-reverse; }
+[data-farben="blau"] #alle-stimmen .voice:nth-child(3n+1) { --v-kreis: #ff8a1f; --v-kreis-text: #0c2348; }
+[data-farben="blau"] #alle-stimmen .v-blau { --v-mark: #ff8a1f; } [data-farben="blau"] #alle-stimmen .v-blau p { background: #0d3474; color: #fff; }
+[data-farben="blau"] #alle-stimmen .v-orange { --v-kreis: #054597; --v-kreis-text: #fff; } [data-farben="blau"] #alle-stimmen .v-orange p { background: #ff8a1f; font-weight: 600; }
+[data-farben="blau"] #alle-stimmen .v-orange mark { color: inherit; background: rgba(255,255,255,.55); border-radius: 5px; padding: 0 .18em; margin: 0 -.1em; }
+@media (max-width: 639px) { [data-farben="blau"] #alle-stimmen .voice { margin-right: 14px; } [data-farben="blau"] #alle-stimmen .voice:nth-child(even) { margin: 0 0 40px 14px; } }
+@media (min-width: 900px) { [data-farben="blau"] #alle-stimmen .voices { column-gap: 32px; } [data-farben="blau"] #alle-stimmen .voice p { font-size: 1.1rem; padding: 28px 28px 30px; } }
