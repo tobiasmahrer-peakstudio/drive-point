@@ -481,8 +481,8 @@ a.row { transition: background .15s ease; }
 @media (max-width: 899px) { .hero-wa { display: none; } }
 
 /* ---------- Fuehrung: Wo stehst du, Weg, kompakte Preise ---------- */
-.ways { display: grid; gap: 12px; }
-.way { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; background: var(--panel); padding: 18px 20px; min-height: 100px; transition: background .15s ease; }
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.way { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; background: var(--panel); padding: 18px 20px; min-height: 100px; transition: background .15s ease; }
 .way:hover { background: var(--panel-2); }
 .way-art { width: 64px; height: 64px; display: block; }
 .way-text strong { display: block; font-family: var(--display); font-stretch: 118%; font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
@@ -571,3 +571,4 @@ a.row { transition: background .15s ease; }
   .pl-arrow { display: none; }
   .wa-card, .info { overflow-wrap: anywhere; }
 }
+@media (max-width: 899px) { .map { aspect-ratio: auto; min-height: 300px; } }

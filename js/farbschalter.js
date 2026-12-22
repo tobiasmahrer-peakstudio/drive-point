@@ -1,12 +1,12 @@
-// VORSCHAU: Schalter zwischen heutiger und frueherer Farbwelt. Vor dem Livegang entfernen.
+// VORSCHAU: Schalter zwischen heutigem Design und Variante «Blau». Vor dem Livegang entfernen.
 (() => {
   const root = document.documentElement;
-  let wahl = "neu";
-  try { wahl = localStorage.getItem("dp-farben") || "neu"; } catch (e) {}
+  let wahl = "blau";
+  try { wahl = localStorage.getItem("dp-farben") === "neu" ? "neu" : "blau"; } catch (e) {}
   const logo = () => document.querySelectorAll(".logo img").forEach((img) => {
     img.dataset.neu = img.dataset.neu || img.getAttribute("src");
     const alt = img.closest(".site-footer") ? "assets/img/logo-drive-point-white.png" : "assets/img/logo-drive-point.png";
-    img.src = root.dataset.farben === "alt" ? alt : img.dataset.neu;
+    img.src = root.dataset.farben === "blau" ? alt : img.dataset.neu;
   });
   root.dataset.farben = wahl;
   document.addEventListener("DOMContentLoaded", () => {
@@ -14,7 +14,7 @@
     box.className = "farbschalter";
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Farben vergleichen");
-    const knopf = [["neu", "Heute"], ["alt", "Früher"]].map(([wert, text]) => {
+    const knopf = [["neu", "Heute"], ["blau", "Neu"]].map(([wert, text]) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = text;
       b.addEventListener("click", () => {
