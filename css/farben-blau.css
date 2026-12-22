@@ -79,6 +79,25 @@
 [data-farben="blau"] .final-photo .sill, [data-farben="blau"] .photo + .sill, [data-farben="blau"] .car-wide + .sill { display: none; }
 @media (max-width: 899px) { [data-farben="blau"] .hero-tip { font-size: .88rem; gap: 8px; padding-right: 14px; } [data-farben="blau"] .way { gap: 14px; padding: 16px; } }
 
+/* Eckdaten als Karte, die ins Startbild ragt */
+[data-farben="blau"] .hero { background-size: 100% calc(100% - 215px); }
+[data-farben="blau"] .hero .specs { position: relative; z-index: 1; margin: -34px 10px 0; grid-template-columns: repeat(3, 1fr); background: #fff; border-radius: var(--r); box-shadow: var(--schatten); padding: 16px 4px; }
+[data-farben="blau"] .hero .spec { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; gap: 4px; padding: 0 6px; border: 0; border-left: 1px solid var(--line); }
+[data-farben="blau"] .hero .spec:first-child { border-left: 0; }
+[data-farben="blau"] .hero .spec dt { font-size: .76rem; line-height: 1.25; } [data-farben="blau"] .hero .spec dt .ico { display: none; }
+[data-farben="blau"] .hero .spec dd { font-size: .98rem; line-height: 1.15; text-align: center; margin: 0; color: var(--blau); }
+[data-farben="blau"] #start { padding-top: 56px; }
+[data-farben="blau"] .chat { background: rgba(255,255,255,.09); }
+@media (max-width: 899px) { [data-farben="blau"] section { padding: 60px 0; } [data-farben="blau"] .page-hero { padding-top: 40px; } }
+@media (min-width: 900px) {
+  [data-farben="blau"] .hero { background-size: 100% calc(100% - 300px); }
+  [data-farben="blau"] .hero .specs { margin: -56px 48px 0; padding: 26px 0; }
+  [data-farben="blau"] .hero .spec { padding: 0 24px; gap: 6px; } [data-farben="blau"] .hero .spec dt { font-size: .98rem; } [data-farben="blau"] .hero .spec dd { font-size: 1.7rem; }
+  [data-farben="blau"] #start { padding-top: 96px; }
+}
+
+@media (max-width: 899px) { [data-farben="blau"] .plist { padding: 4px 14px; } [data-farben="blau"] .pl { gap: 10px; } [data-farben="blau"] .pl-name { font-size: .94rem; } }
+
 .farbschalter { position: fixed; left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; display: flex; background: #fff; border: 1px solid #052048; border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 .farbschalter button { min-height: 40px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 system-ui, sans-serif; color: #052048; }
 .farbschalter button[aria-pressed="true"] { background: #052048; color: #fff; }
