@@ -4,10 +4,14 @@ import { html, esc, formatDate, safeEqual } from "../../_lib/refresher.js";
 import { mailDecision } from "../../_lib/mail.js";
 
 const page = (title, inner) => html(`<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
-<style>body{margin:0;background:#15171b;color:#f4f2ee;font:17px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
-main{max-width:460px;width:100%;background:#20242a;padding:32px 28px;border-top:5px solid #ff8a1f}h1{font-size:1.5rem;margin:0 0 14px}
-p{margin:0 0 12px;color:#aab1bb}b{color:#f4f2ee}button{font:inherit;font-weight:700;background:#ff8a1f;color:#15171b;border:0;padding:14px 26px;cursor:pointer;margin-top:10px}
-button.no{background:#f4f2ee}</style></head><body><main>${inner}</main></body></html>`);
+<style>@font-face{font-family:Archivo;src:url(/assets/fonts/archivo-latin-var.woff2) format("woff2");font-weight:500 800;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/fonts/ibm-plex-sans-latin-var.woff2) format("woff2");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d3474,#0b2a5e);color:#0c2348;font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
+main{max-width:460px;width:100%;background:#fff;padding:28px 26px 30px;border-radius:16px;box-shadow:0 18px 50px rgba(3,14,36,.35)}
+.logo{display:block;width:170px;height:auto;margin:0 0 26px}h1{font:800 1.6rem/1.15 Archivo,system-ui,sans-serif;font-stretch:118%;margin:0 0 16px}
+p{margin:0 0 12px;color:#4d5b75;overflow-wrap:anywhere}b{color:#0c2348}.info{background:#eef4fc;border-radius:12px;padding:14px 16px}.klein{margin:16px 0 0;font-size:.9rem}
+button{font:inherit;font-weight:600;width:100%;background:#ff8a1f;color:#0c2348;border:0;border-radius:12px;padding:15px 26px;cursor:pointer;margin-top:10px}
+button.no{background:#fff;box-shadow:inset 0 0 0 2px #0c2348}button:focus-visible{outline:3px solid #0d3474;outline-offset:3px}</style></head><body><main><img class="logo" src="/assets/img/logo-drive-point.png" alt="Drive Point" width="300" height="49">${inner}</main></body></html>`);
 
 async function load(env, id, token) {
   const b = await env.DB
@@ -26,11 +30,11 @@ export async function onRequestGet({ request, env }) {
     return page("Schon erledigt", `<h1>Schon erledigt</h1><p>Die Anfrage von <b>${esc(b.name)}</b> ist bereits <b>${b.status === "confirmed" ? "bestätigt" : b.status === "expired" ? "abgelaufen" : "abgelehnt"}</b>.</p>`);
   const label = action === "confirm" ? "Platz bestätigen" : "Anfrage ablehnen";
   return page(label, `<h1>${label}</h1>
-    <p><b>${esc(b.name)}</b>, ${esc(b.persons)} Person(en)<br>${esc(formatDate(b.date))}</p>
+    <p class="info"><b>${esc(b.name)}</b>, ${esc(b.persons)} Person(en)<br>${esc(formatDate(b.date))}</p>
     <p>${esc(b.email)}<br>${esc(b.phone)}</p>
     <form method="post"><input type="hidden" name="id" value="${esc(b.id)}"><input type="hidden" name="t" value="${esc(b.token)}"><input type="hidden" name="a" value="${action}">
     <button class="${action === "decline" ? "no" : ""}" type="submit">${label}</button></form>
-    <p style="margin-top:16px;font-size:.9rem">${action === "confirm" ? "Die Person bekommt eine Bestätigung per E-Mail." : "Der Platz wird wieder frei und die Person wird informiert."}</p>`);
+    <p class="klein">${action === "confirm" ? "Die Person bekommt eine Bestätigung per E-Mail." : "Der Platz wird wieder frei und die Person wird informiert."}</p>`);
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
