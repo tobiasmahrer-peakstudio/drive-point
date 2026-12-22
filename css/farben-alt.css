@@ -1,0 +1,52 @@
+/* VORSCHAU: urspruengliche Farbwelt von Drive Point (oranges Auto, Logo-Blau, Logo-Rot). Nur zum Vergleichen, nicht fuer live. */
+[data-farben="alt"] {
+  --bg: #ffffff; --panel: #f1f4f9; --panel-2: #e4eaf4; --orange: #f8801c; --orange-hover: #ff9640;
+  --white: #14181f; --grey: #4d5665; --line: #d5dbe6; --blau: #0a4197; --rot: #d42a1b;
+}
+/* Orange Flaechen: wie das Auto */
+[data-farben="alt"] .hero, [data-farben="alt"] .page-hero {
+  --white: #14181f; --grey: #23272e; --line: rgba(20, 24, 31, .28); --orange: #0a4197; --panel: #ffffff;
+  background: #f8801c;
+}
+[data-farben="alt"] .hero { padding-bottom: 8px; }
+[data-farben="alt"] .page-hero { padding-bottom: 36px !important; margin-bottom: 24px; }
+[data-farben="alt"] .hero .specs { border-bottom: 0; }
+/* Blaue Flaechen: Logo-Blau */
+[data-farben="alt"] section.panel, [data-farben="alt"] .site-footer, [data-farben="alt"] .wa-card {
+  --bg: #0a4197; --panel: #15509f; --panel-2: #2260b3; --white: #ffffff; --grey: #dbe5f5; --line: #3f70b8;
+  background: #0a4197; color: #fff;
+}
+[data-farben="alt"] .site-footer { background: #07306f; border-top: 0; }
+/* Schrift */
+[data-farben="alt"] .price, [data-farben="alt"] .pl-price, [data-farben="alt"] .oi-price, [data-farben="alt"] .v-price, [data-farben="alt"] .num, [data-farben="alt"] .slot-date { color: var(--blau); }
+[data-farben="alt"] h2 span, [data-farben="alt"] .slot-left.low, [data-farben="alt"] .eyebrow, [data-farben="alt"] .book legend { color: var(--rot); }
+[data-farben="alt"] .eyebrow::before { background: var(--rot); }
+[data-farben="alt"] .page-hero .eyebrow { color: #14181f; } [data-farben="alt"] .page-hero .eyebrow::before { background: #0a4197; }
+[data-farben="alt"] section.panel .eyebrow, [data-farben="alt"] section.panel h2 span, [data-farben="alt"] section.panel .num { color: #ffab66; } [data-farben="alt"] section.panel .eyebrow::before { background: #f8801c; }
+/* Buttons: orange, auf Orange blau */
+[data-farben="alt"] .btn:not(.ghost) { background: #f8801c; color: #14181f; }
+[data-farben="alt"] .btn:not(.ghost):hover { background: #ff9640; }
+[data-farben="alt"] .hero .btn:not(.ghost), [data-farben="alt"] .page-hero .btn:not(.ghost), [data-farben="alt"] .site-header .btn { background: #0a4197; color: #fff; }
+[data-farben="alt"] .hero .btn:not(.ghost):hover, [data-farben="alt"] .site-header .btn:hover { background: #15509f; }
+/* Rot nur als Akzent */
+[data-farben="alt"] .tag, [data-farben="alt"] .ann-tag { background: var(--rot) !important; color: #fff !important; }
+[data-farben="alt"] .offer-item .plus::before, [data-farben="alt"] .offer-item .plus::after, [data-farben="alt"] .acc-item .plus::before, [data-farben="alt"] .acc-item .plus::after { background: var(--rot); }
+[data-farben="alt"] section.panel .plus::before, [data-farben="alt"] section.panel .plus::after { background: #f8801c; }
+[data-farben="alt"] .way-arrow, [data-farben="alt"] .pl-arrow { color: var(--rot); }
+/* Kopf und Leiste */
+[data-farben="alt"] .site-header { background: rgba(255, 255, 255, .96); }
+[data-farben="alt"] .ann { background: #0a4197; color: #fff; } [data-farben="alt"] .ann-x { color: #fff; }
+/* Karten und Zeichnungen */
+[data-farben="alt"] .panel .voice { background: var(--panel); }
+[data-farben="alt"] .book, [data-farben="alt"] .info { box-shadow: 0 0 0 1px var(--line); }
+[data-farben="alt"] .way-art .a-white { fill: #fff; } [data-farben="alt"] .way-art .a-bed { fill: #14181f; } [data-farben="alt"] .way-art .a-dash { stroke: #fff; } [data-farben="alt"] .way-art .a-blue { fill: #0a4197; }
+[data-farben="alt"] .way-art .a-white:first-child { stroke: #14181f; stroke-width: 1.5; }
+[data-farben="alt"] .r-edge { stroke: #fff; opacity: .55; } [data-farben="alt"] .r-bed { stroke: #14181f; }
+[data-farben="alt"] .stop.own .stop-ico .ico { stroke: #14181f; }
+[data-farben="alt"] .f-error { color: #8d1f10; } [data-farben="alt"] .map iframe { filter: none; }
+
+.farbschalter { position: fixed; left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; display: flex; background: #fff; border: 1px solid #052048; border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.farbschalter button { min-height: 40px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 system-ui, sans-serif; color: #052048; }
+.farbschalter button[aria-pressed="true"] { background: #052048; color: #fff; }
+.nav-open .farbschalter { display: none; }
+@media (min-width: 900px) { .farbschalter { bottom: 20px; left: 20px; } }

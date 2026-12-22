@@ -32,6 +32,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Angebot aufklappen, wenn ein Link direkt darauf zeigt
+  const openTarget = () => {
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.matches("details")) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+
   // Einblenden beim Scrollen (ohne JS bleibt alles sichtbar)
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {

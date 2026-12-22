@@ -50,7 +50,10 @@
 <meta name="theme-color" content="#15171b">
 <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=15">
+<!-- VORSCHAU Farbschalter: vor Livegang entfernen -->
+<link rel="stylesheet" href="css/farben-alt.css">
+<script src="js/farbschalter.js"></script>
 </head>
 <body>
 
@@ -108,20 +111,39 @@
     </div>
   </div>
 
-  <section id="ablauf">
+  <section id="start">
     <div class="wrap">
       <div class="head reveal">
-        <p class="eyebrow">So läuft es ab</p>
-        <h2>In drei Schritten zur ersten Fahrstunde</h2>
+        <h2>Wo stehst du gerade?</h2>
       </div>
-      <ol class="steps">
-        <li class="step reveal"><span class="num">01</span><h3>Schreib mir auf WhatsApp</h3><p>Eine kurze Nachricht reicht. Ich melde mich meist innert Minuten.</p></li>
-        <li class="step reveal"><span class="num">02</span><h3>Wir finden einen Termin</h3><p>Zeit und Abholort nach deinem Wunsch: zu Hause, Schule oder Arbeitsort.</p></li>
-        <li class="step reveal"><span class="num">03</span><h3>Erste Lektion gratis</h3><p>Wir lernen uns kennen, und du merkst schnell: Fahren lernen geht auch entspannt.</p></li>
-      </ol>
+      <div class="ways reveal">
+        <a class="way" href="angebot.html#neu"><svg class="way-art" viewBox="0 0 80 80" aria-hidden="true"><path class="a-bed" d="M22 72L34 12H46L58 72Z"/><path class="a-dash" d="M40 16v8M40 32v11M40 52v16"/><path class="a-or" d="M56 34V8h18l-5 7 5 7H59v12z"/></svg><span class="way-text"><strong>Ich fange neu an</strong><span>Nothelferkurs und Foto</span></span><span class="way-arrow" aria-hidden="true">→</span></a>
+        <a class="way" href="angebot.html#lernen"><svg class="way-art" viewBox="0 0 80 80" aria-hidden="true"><rect class="a-blue" x="14" y="14" width="52" height="52"/><path class="a-white" d="M31 25h8v24h14v7H31z"/></svg><span class="way-text"><strong>Ich habe den Lernfahrausweis</strong><span>Fahrstunden und VKU</span></span><span class="way-arrow" aria-hidden="true">→</span></a>
+        <a class="way" href="angebot.html#ausweis"><svg class="way-art" viewBox="0 0 80 80" aria-hidden="true"><rect class="a-white" x="8" y="19" width="64" height="42"/><rect class="a-or" x="8" y="19" width="64" height="8"/><rect class="a-bed" x="14" y="33" width="17" height="21"/><circle class="a-white" cx="22.5" cy="40" r="4"/><path class="a-white" d="M15.500 54a7 7 0 0 1 14 0z"/><path class="a-text" d="M38 36h27M38 44h20M38 52h24"/></svg><span class="way-text"><strong>Ich habe den Ausweis schon</strong><span>Anhänger und Refresher</span></span><span class="way-arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
+  <section id="ablauf" class="panel">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Dein Weg zum Ausweis</h2>
+        <p class="legend"><span class="dot own"></span>bei Drive Point <span class="dot"></span>extern</p>
+      </div>
+      <div class="route reveal">
+        <svg class="road road-v" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path class="r-edge" d="M28 0V50 C28 100 72 100 72 150 C72 200 28 200 28 250 C28 300 72 300 72 350 C72 400 28 400 28 450 C28 500 72 500 72 550 V600"/><path class="r-bed" d="M28 0V50 C28 100 72 100 72 150 C72 200 28 200 28 250 C28 300 72 300 72 350 C72 400 28 400 28 450 C28 500 72 500 72 550 V600"/><path class="r-line" d="M28 0V50 C28 100 72 100 72 150 C72 200 28 200 28 250 C28 300 72 300 72 350 C72 400 28 400 28 450 C28 500 72 500 72 550 V600"/></svg>
+        <svg class="road road-h" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path class="r-edge" d="M0 28H50 C100 28 100 72 150 72 C200 72 200 28 250 28 C300 28 300 72 350 72 C400 72 400 28 450 28 C500 28 500 72 550 72 H600"/><path class="r-bed" d="M0 28H50 C100 28 100 72 150 72 C200 72 200 28 250 28 C300 28 300 72 350 72 C400 72 400 28 450 28 C500 28 500 72 550 72 H600"/><path class="r-line" d="M0 28H50 C100 28 100 72 150 72 C200 72 200 28 250 28 C300 28 300 72 350 72 C400 72 400 28 450 28 C500 28 500 72 550 72 H600"/></svg>
+        <ol class="stops">
+          <li class="stop own"><a href="angebot.html#nothelfer"><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12"/><path d="M9 8V5h6v3"/><path d="M12 11v6M9 14h6"/></svg></span><span class="stop-text"><strong>Nothelferkurs</strong><span>CHF 85, bei mir</span></span></a></li>
+          <li class="stop own"><a href="passfoto.html"><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></span><span class="stop-text"><strong>Sehtest und Foto</strong><span>Foto per Handy, CHF 17.90</span></span></a></li>
+          <li class="stop"><div><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><span class="stop-text"><strong>Theorieprüfung</strong><span>Danach hast du den Lernfahrausweis</span></span></div></li>
+          <li class="stop own"><a href="angebot.html#vku"><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8v5"/><path d="M12 16v.4"/></svg></span><span class="stop-text"><strong>Verkehrskunde VKU</strong><span>CHF 190, bei mir</span></span></a></li>
+          <li class="stop own"><a href="angebot.html#kat-b"><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l1.8-5.4A2 2 0 0 1 6.7 8h10.6a2 2 0 0 1 1.9 1.6L21 15v3H3z"/><path d="M3 15h18"/><circle cx="7.5" cy="15.5" r="1.1"/><circle cx="16.5" cy="15.5" r="1.1"/></svg></span><span class="stop-text"><strong>Fahrstunden</strong><span>Erste Lektion gratis</span></span></a></li>
+          <li class="stop"><div><span class="stop-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h12l-3 4 3 4H6"/></svg></span><span class="stop-text"><strong>Praktische Prüfung</strong><span>Wenn du bereit bist</span></span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <section id="angebot">
     <div class="wrap">
@@ -132,43 +154,13 @@
         </div>
         <a class="textlink" href="angebot.html">Alle Details zum Angebot</a>
       </div>
-      <div class="rows">
-        <a class="row reveal" href="angebot.html#kat-b">
-          <div><span class="tag">Beliebteste Wahl</span><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l1.8-5.4A2 2 0 0 1 6.7 8h10.6a2 2 0 0 1 1.9 1.6L21 15v3H3z"/><path d="M3 15h18"/><circle cx="7.5" cy="15.5" r="1.1"/><circle cx="16.5" cy="15.5" r="1.1"/></svg><span>Fahrstunden Kat. B</span></h3></div>
-          <p>Geschalten oder Automat. Erste Lektion gratis, 10er-Abo für CHF 850 statt CHF 900.</p>
-          <div class="price">CHF 90<small>45 Min.</small></div>
-          <span class="textlink">Details</span>
-        </a>
-        <a class="row reveal" href="angebot.html#kat-be">
-          <div><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="6" width="11" height="9"/><path d="M10 11H4"/><circle cx="4" cy="11" r="1.2"/><circle cx="15.5" cy="18" r="2"/></svg><span>Mit Anhänger, Kat. BE</span></h3></div>
-          <p>Mit dem Gespann von Drive Point für CHF 125, mit deinem eigenen für CHF 95.</p>
-          <div class="price">ab CHF 95<small>60 Min.</small></div>
-          <span class="textlink">Details</span>
-        </a>
-        <a class="row reveal" href="angebot.html#vku">
-          <div><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8v5"/><path d="M12 16v.4"/></svg><span>Verkehrskunde VKU</span></h3></div>
-          <p>4 Lektionen à 2 Stunden im FSC Möhlin. Kurse finden monatlich statt.</p>
-          <div class="price">CHF 190</div>
-          <span class="textlink">Details</span>
-        </a>
-        <a class="row reveal" href="angebot.html#nothelfer">
-          <div><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12"/><path d="M9 8V5h6v3"/><path d="M12 11v6M9 14h6"/></svg><span>Nothelferkurs</span></h3></div>
-          <p>10 Lektionen plus Sehtest, mit Gratis-Gutschein von Optik Meyer.</p>
-          <div class="price">CHF 85</div>
-          <span class="textlink">Details</span>
-        </a>
-        <a class="row reveal" href="refresher.html">
-          <div><span class="tag">Neu</span><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Nothilfe-Refresher</span></h3></div>
-          <p>Nothilfe auffrischen in 4 Stunden. Feste Termine im FSC Möhlin, Platz direkt online reservieren.</p>
-          <div class="price">CHF 100<small>4 Std.</small></div>
-          <span class="textlink">Details</span>
-        </a>
-        <a class="row reveal" href="passfoto.html">
-          <div><span class="tag">Neu</span><h3 class="has-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Führerausweis-Foto</span></h3></div>
-          <p>Mit dem Handy aufnehmen, 4 Passfotos per Post erhalten.</p>
-          <div class="price">CHF 17.90<small>inkl. Versand</small></div>
-          <span class="textlink">Details</span>
-        </a>
+      <div class="plist reveal">
+        <a class="pl" href="angebot.html#kat-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l1.8-5.4A2 2 0 0 1 6.7 8h10.6a2 2 0 0 1 1.9 1.6L21 15v3H3z"/><path d="M3 15h18"/><circle cx="7.5" cy="15.5" r="1.1"/><circle cx="16.5" cy="15.5" r="1.1"/></svg><span class="pl-name">Fahrstunden Kat. B</span><span class="pl-price">CHF 90<small>45 Min.</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
+        <a class="pl" href="angebot.html#kat-be"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="6" width="11" height="9"/><path d="M10 11H4"/><circle cx="4" cy="11" r="1.2"/><circle cx="15.5" cy="18" r="2"/></svg><span class="pl-name">Mit Anhänger, Kat. BE</span><span class="pl-price">ab CHF 95<small>60 Min.</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
+        <a class="pl" href="angebot.html#vku"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8v5"/><path d="M12 16v.4"/></svg><span class="pl-name">Verkehrskunde VKU</span><span class="pl-price">CHF 190<small>4 × 2 Std.</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
+        <a class="pl" href="angebot.html#nothelfer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12"/><path d="M9 8V5h6v3"/><path d="M12 11v6M9 14h6"/></svg><span class="pl-name">Nothelferkurs</span><span class="pl-price">CHF 85<small>10 Lektionen</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
+        <a class="pl" href="refresher.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="pl-name">Nothilfe-Refresher</span><span class="pl-price">CHF 100<small>4 Std.</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
+        <a class="pl" href="passfoto.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span class="pl-name">Führerausweis-Foto</span><span class="pl-price">CHF 17.90<small>inkl. Versand</small></span><span class="pl-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -254,6 +246,6 @@
 </footer>
 <div class="wa-bar"><a class="btn" href="https://wa.me/41793226532?text=Hoi%20Simon%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Fahrstunden%20%F0%9F%9A%97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.82L2 22l5.4-1.35a9.86 9.86 0 0 0 4.64 1.18h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.3-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.28.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2 1.11.99 2.05 1.3 2.34 1.44.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.93.29.15.48.22.55.34.07.13.07.75-.17 1.44z"/></svg>Auf WhatsApp schreiben</a></div>
 
-<script src="js/site.js?v=5" defer></script>
+<script src="js/site.js?v=6" defer></script>
 </body>
 </html>
