@@ -130,3 +130,31 @@
 @media (min-width: 900px) { [data-farben="blau"] .buehne + #start { padding-top: 50px; } }
 @media (max-width: 359px) { [data-farben="blau"] .buehne .hero-tip { font-size: .8rem; gap: 6px; padding-right: 10px; white-space: nowrap; } }
 @media (min-width: 600px) and (max-width: 899px) { [data-farben="blau"] .hero-stage { width: 600px; margin: 10px auto 0; } [data-farben="blau"] .hero-car { padding-top: 80px; } }
+
+/* Kundenstimmen als Sprechblasen */
+[data-farben="blau"] #stimmen { overflow: hidden; }
+[data-farben="blau"] #stimmen .voice { display: flex; flex-direction: column; justify-content: flex-start; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; }
+[data-farben="blau"] #stimmen .voice p { position: relative; margin: 0; padding: 26px 24px 28px; border-radius: 26px 26px 26px 6px; background: #fff; color: #0c2348; font: 700 1.32rem/1.32 var(--display); box-shadow: 0 16px 34px -18px rgba(8,31,71,.4); transform-origin: 0 100%; }
+[data-farben="blau"] #stimmen .voice p::after { content: ""; position: absolute; left: 26px; bottom: -15px; width: 30px; height: 16px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+[data-farben="blau"] #stimmen .voice mark { background: none; color: var(--v-mark); }
+[data-farben="blau"] #stimmen .voice cite { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 0; color: #0c2348; font-weight: 600; font-style: normal; }
+[data-farben="blau"] .v-kreis { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--v-kreis); color: var(--v-kreis-text, #fff); font: 800 .9rem/1 var(--display); }
+[data-farben="blau"] #stimmen .voice:nth-child(1) { --v-mark: #ff8a1f; --v-kreis: #0d3474; }
+[data-farben="blau"] #stimmen .voice:nth-child(1) p { background: #0d3474; color: #fff; transform: rotate(-1.6deg); }
+[data-farben="blau"] #stimmen .voice:nth-child(2) { --v-mark: #054597; --v-kreis: #ff8a1f; --v-kreis-text: #0c2348; }
+[data-farben="blau"] #stimmen .voice:nth-child(2) p { transform: rotate(1.1deg); }
+[data-farben="blau"] #stimmen .voice:nth-child(3) { --v-mark: #fff; --v-kreis: #054597; }
+[data-farben="blau"] #stimmen .voice:nth-child(3) p { background: #ff8a1f; transform: rotate(-1deg); }
+[data-farben="blau"] #stimmen .voice:nth-child(3) mark { color: inherit; background: rgba(255,255,255,.55); border-radius: 5px; padding: 0 .18em; margin: 0 -.1em; }
+@media (max-width: 639px) { [data-farben="blau"] #stimmen .voices { padding-top: 14px; align-items: flex-start; } }
+@media (min-width: 900px) {
+  [data-farben="blau"] #stimmen .voices { align-items: start; gap: 34px; padding-top: 10px; }
+  [data-farben="blau"] #stimmen .voice p { font-size: clamp(1.35rem, 1.75vw, 2rem); padding: 34px 32px 36px; }
+  [data-farben="blau"] #stimmen .voice:nth-child(2) { margin-top: 46px; } [data-farben="blau"] #stimmen .voice:nth-child(3) { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-farben="blau"] #stimmen .voices.pre:not(.in) .voice { opacity: 0; }
+  [data-farben="blau"] #stimmen .voices.in .voice { animation: blase .55s cubic-bezier(.3,1.5,.5,1) both; transform-origin: 10% 90%; }
+  [data-farben="blau"] #stimmen .voices.in .voice:nth-child(2) { animation-delay: .18s; } [data-farben="blau"] #stimmen .voices.in .voice:nth-child(3) { animation-delay: .36s; }
+}
+@keyframes blase { from { opacity: 0; transform: translateY(24px) scale(.85); } }
