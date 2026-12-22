@@ -174,3 +174,4 @@
 @media (max-width: 639px) { [data-farben="blau"] #alle-stimmen .voice { margin-right: 14px; } [data-farben="blau"] #alle-stimmen .voice:nth-child(even) { margin: 0 0 40px 14px; } }
 @media (min-width: 900px) { [data-farben="blau"] #alle-stimmen .voices { column-gap: 32px; } [data-farben="blau"] #alle-stimmen .voice p { font-size: 1.1rem; padding: 28px 28px 30px; } }
 [data-farben="blau"] .vku-hinweis { margin: 4px 0 0; } [data-farben="blau"] .vku-hinweis .textlink { font-size: inherit; }
+@media (max-width: 359px) { [data-farben="blau"] .stop > * { grid-template-columns: 92px 1fr; gap: 10px; } [data-farben="blau"] .stop-text strong { font-size: .95rem; } [data-farben="blau"] .stop-text > span { font-size: .85rem; line-height: 1.4; } }
