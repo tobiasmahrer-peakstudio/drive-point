@@ -32,6 +32,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Angebot aufklappen, wenn ein Link direkt darauf zeigt
+  const openTarget = () => {
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.matches("details")) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+
   // Einblenden beim Scrollen (ohne JS bleibt alles sichtbar)
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {
@@ -45,6 +53,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Auto faehrt beim Scrollen die Strecke ab
+  const route = document.querySelector(".route");
+  const car = route && route.querySelector(".route-car");
+  if (car && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const stops = [...route.querySelectorAll(".stop")];
+    let geplant = false;
+    const fahren = () => {
+      geplant = false;
+      const box = route.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > innerHeight + 100) return;
+      const quer = window.matchMedia("(min-width: 900px)").matches;
+      const svg = route.querySelector(quer ? ".road-h" : ".road-v");
+      const pfad = svg.querySelector(".r-bed");
+      const vb = svg.viewBox.baseVal;
+      const sx = svg.clientWidth / vb.width, sy = svg.clientHeight / vb.height;
+      // Handy: Auto bleibt etwa auf 55 % Bildschirmhoehe. Desktop: faehrt durch, waehrend die Strecke durchs Bild zieht.
+      const roh = quer ? (innerHeight * .85 - box.top) / (innerHeight * .6) : (innerHeight * .55 - box.top) / box.height;
+      const p = Math.min(.96, Math.max(.03, roh));
+      const laenge = pfad.getTotalLength();
+      const a = pfad.getPointAtLength(p * laenge), b = pfad.getPointAtLength(Math.min(laenge, p * laenge + 1.5));
+      const winkel = Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180 / Math.PI + 90;
+      car.style.transform = `translate(${a.x * sx}px, ${a.y * sy}px) rotate(${winkel}deg)`;
+      const ort = quer ? a.x / vb.width : a.y / vb.height;
+      stops.forEach((s, i) => s.classList.toggle("here", Math.abs(ort - (i + .5) / stops.length) < .07));
+    };
+    const planen = () => { if (!geplant) { geplant = true; requestAnimationFrame(fahren); } };
+    car.removeAttribute("hidden");
+    window.addEventListener("scroll", planen, { passive: true });
+    window.addEventListener("resize", planen);
+    fahren();
+  }
+
   // Jahr im Footer
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -54,9 +94,18 @@ document.addEventListener("DOMContentLoaded", () => {
   if (bar) body.classList.add("has-wa-bar");
   const anchor = document.querySelector("[data-wa-anchor]");
   if (bar && anchor && "IntersectionObserver" in window) {
+    // Immer nur ein WhatsApp-Button im Bild: oben, in der Leiste oder im Schlussteil
+    let vorbei = false, schluss = false;
+    const zeigen = () => {
+      bar.classList.toggle("show", vorbei && !schluss);
+      body.classList.toggle("wa-unten", vorbei);
+    };
     new IntersectionObserver(([entry]) => {
-      bar.classList.toggle("show", !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      vorbei = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      zeigen();
     }).observe(anchor);
+    const ende = document.querySelector(".final .btn");
+    if (ende) new IntersectionObserver(([entry]) => { schluss = entry.isIntersecting; zeigen(); }).observe(ende);
   }
 
   // Karte erst auf Klick laden (Datenschutz)
