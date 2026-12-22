@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de-CH" data-farben="blau">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -22,21 +22,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
-<meta name="theme-color" content="#15171b">
+<meta name="theme-color" content="#081f47">
 <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=15">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Event", "name": "Nothilfe-Refresher", "startDate": "2027-02-13T08:00:00+01:00", "endDate": "2027-02-13T12:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Fahrschulcenter Möhlin", "address": {"@type": "PostalAddress", "streetAddress": "Bachstrasse 15", "postalCode": "4313", "addressLocality": "Möhlin", "addressCountry": "CH"}}, "organizer": {"@type": "Organization", "name": "Fahrschule Drive Point GmbH", "url": "https://drive-point.ch"}, "offers": {"@type": "Offer", "price": "100", "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://drive-point.ch/refresher.html"}}, {"@context": "https://schema.org", "@type": "Event", "name": "Nothilfe-Refresher", "startDate": "2027-03-13T08:00:00+01:00", "endDate": "2027-03-13T12:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Fahrschulcenter Möhlin", "address": {"@type": "PostalAddress", "streetAddress": "Bachstrasse 15", "postalCode": "4313", "addressLocality": "Möhlin", "addressCountry": "CH"}}, "organizer": {"@type": "Organization", "name": "Fahrschule Drive Point GmbH", "url": "https://drive-point.ch"}, "offers": {"@type": "Offer", "price": "100", "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://drive-point.ch/refresher.html"}}, {"@context": "https://schema.org", "@type": "Event", "name": "Nothilfe-Refresher", "startDate": "2027-04-17T08:00:00+02:00", "endDate": "2027-04-17T12:00:00+02:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Fahrschulcenter Möhlin", "address": {"@type": "PostalAddress", "streetAddress": "Bachstrasse 15", "postalCode": "4313", "addressLocality": "Möhlin", "addressCountry": "CH"}}, "organizer": {"@type": "Organization", "name": "Fahrschule Drive Point GmbH", "url": "https://drive-point.ch"}, "offers": {"@type": "Offer", "price": "100", "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://drive-point.ch/refresher.html"}}]</script>
-<!-- VORSCHAU Farbschalter: vor Livegang entfernen -->
-<link rel="stylesheet" href="css/farben-blau.css">
-<script src="js/farbschalter.js"></script>
+<link rel="stylesheet" href="css/blau.css?v=1">
 </head>
 <body>
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="assets/img/logo-drive-point-dunkel.png" alt="Drive Point Fahrschule" width="300" height="49"></a>
+    <a class="logo" href="index.html"><img src="assets/img/logo-drive-point.png" alt="Drive Point Fahrschule" width="300" height="49"></a>
     <nav class="main-nav" aria-label="Hauptnavigation"><a href="angebot.html">Angebot</a><a href="ueber-mich.html">Über mich</a><a href="kundenstimmen.html">Kundenstimmen</a><a href="refresher.html">Kontakt</a></nav>
     <div class="header-actions">
       <a class="btn small" href="https://wa.me/41793226532?text=Hoi%20Simon%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Fahrstunden%20%F0%9F%9A%97" target="_blank" rel="noopener">WhatsApp</a>
@@ -110,7 +108,7 @@
             <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25"></label>
             <label class="field hp" aria-hidden="true"><span>Website</span><input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="check"><input type="checkbox" name="consent" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. Abmelden ist bis 7 Tage vor dem Kurs kostenlos.</span></label>
-            <div class="cf-turnstile" id="f-turnstile" data-sitekey="0x4AAAAAAGrINsfF9gyT8hel" data-language="de" data-theme="dark" data-appearance="interaction-only"></div>
+            <div class="cf-turnstile" id="f-turnstile" data-sitekey="0x4AAAAAAGrINsfF9gyT8hel" data-language="de" data-theme="light" data-appearance="interaction-only"></div>
             <p class="f-error" id="f-error" role="alert" hidden></p>
             <button class="btn block" type="submit" id="f-submit"><span>Platz reservieren</span></button>
           </fieldset>
@@ -178,7 +176,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="index.html"><img src="assets/img/logo-drive-point-dunkel.png" alt="Drive Point Fahrschule" width="300" height="49" loading="lazy"></a>
+        <a class="logo" href="index.html"><img src="assets/img/logo-drive-point-white.png" alt="Drive Point Fahrschule" width="300" height="49" loading="lazy"></a>
         <p>Die Fahrschule im Fricktal. Ruhig, entspannt und zielorientiert zu deinem Führerausweis.</p>
       </div>
       <div class="footer-col">

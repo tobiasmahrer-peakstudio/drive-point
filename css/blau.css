@@ -1,4 +1,4 @@
-/* VORSCHAU: Variante «Blau» (Logo-Blau, Weiss, Orange nur zum Antippen, Rot nur bei «Neu»). Vor Livegang mit site.css zusammenfuehren oder entfernen. */
+/* Farbwelt «Blau»: Logo-Blau, Weiss, Orange zum Antippen, Rot nur bei «Neu». Liegt ueber site.css, aktiv durch <html data-farben="blau">. */
 [data-farben="blau"] {
   --bg: #ffffff; --panel: #ffffff; --panel-2: #eaf1fb; --orange: #ff8a1f; --orange-hover: #ffa14a;
   --white: #0c2348; --grey: #55637a; --line: #dfe6f1; --navy: #0b2a5e; --blau: #0a4197; --rot: #d42a1b;
@@ -97,9 +97,3 @@
 }
 
 @media (max-width: 899px) { [data-farben="blau"] .plist { padding: 4px 14px; } [data-farben="blau"] .pl { gap: 10px; } [data-farben="blau"] .pl-name { font-size: .94rem; } }
-
-.farbschalter { position: fixed; left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 60; display: flex; background: #fff; border: 1px solid #052048; border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-.farbschalter button { min-height: 40px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 system-ui, sans-serif; color: #052048; }
-.farbschalter button[aria-pressed="true"] { background: #052048; color: #fff; }
-.nav-open .farbschalter { display: none; }
-@media (min-width: 900px) { .farbschalter { bottom: 20px; left: 20px; } }
