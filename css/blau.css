@@ -173,3 +173,4 @@
 [data-farben="blau"] #alle-stimmen .v-orange mark { color: inherit; background: rgba(255,255,255,.55); border-radius: 5px; padding: 0 .18em; margin: 0 -.1em; }
 @media (max-width: 639px) { [data-farben="blau"] #alle-stimmen .voice { margin-right: 14px; } [data-farben="blau"] #alle-stimmen .voice:nth-child(even) { margin: 0 0 40px 14px; } }
 @media (min-width: 900px) { [data-farben="blau"] #alle-stimmen .voices { column-gap: 32px; } [data-farben="blau"] #alle-stimmen .voice p { font-size: 1.1rem; padding: 28px 28px 30px; } }
+[data-farben="blau"] .vku-hinweis { margin: 4px 0 0; } [data-farben="blau"] .vku-hinweis .textlink { font-size: inherit; }
